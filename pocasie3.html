@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Počasie</title>
+<meta name="theme-color" content="#2f6fed">
+<link rel="icon apple-touch-icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<style>
+:root{--fs:17px;--bg:#f4f6f8;--card:#fff;--tx:#14202b;--mut:#6b7a88;--ac:#2f6fed;--bd:#e2e8ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1418;--card:#182028;--tx:#e8eef3;--mut:#8b9aa8;--ac:#4f86f7;--bd:#27323c}}
+:root[data-theme=dark]{--bg:#0f1418;--card:#182028;--tx:#e8eef3;--mut:#8b9aa8;--ac:#4f86f7;--bd:#27323c}
+*{box-sizing:border-box}
+body{margin:0;font:var(--fs)/1.4 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:1em;max-width:34em;margin-inline:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1em;padding:1em;margin-bottom:.75em}
+h1{font-size:1.05em;margin:0 0 .7em}
+.row{display:flex;gap:.5em}
+input,select,button{font:inherit;border-radius:.6em;border:1px solid var(--bd);padding:.6em;background:var(--card);color:var(--tx)}
+input{flex:1;min-width:0}
+button{background:var(--ac);color:#fff;border:0;cursor:pointer}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.big{font-size:3.4em;font-weight:700;line-height:1}
+.mut{color:var(--mut);font-size:.85em}
+.head{display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.now{display:flex;align-items:center;gap:.6em;margin:.3em 0}
+.now .ic{font-size:3em;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin-top:.8em}
+.grid div{background:var(--bg);border-radius:.6em;padding:.5em;text-align:center}
+.grid b{display:block;font-size:1.05em}
+table{width:100%;border-collapse:collapse;font-size:.85em}
+td,th{padding:.4em .2em;text-align:right;border-bottom:1px solid var(--bd)}
+td:first-child,th:first-child{text-align:left}
+.strip{display:flex;gap:.6em;overflow-x:auto;padding-bottom:.3em}
+.strip div{flex:0 0 auto;text-align:center;font-size:.8em;min-width:3.4em}
+.strip .e{font-size:1.5em;display:block}
+.strip b{display:block;font-size:1.1em}
+.day{display:grid;grid-template-columns:4.6em 1.8em 1fr auto;gap:.4em;align-items:center;padding:.45em 0;border-bottom:1px solid var(--bd)}
+.day:last-child{border:0}
+.day .e{font-size:1.4em}
+.day .r{text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.5em}
+.chip{background:var(--bg);border:1px solid var(--bd);border-radius:2em;padding:.25em .7em;font-size:.85em;cursor:pointer;display:inline-flex;gap:.4em}
+.chip .x{color:var(--mut)}
+.star{background:transparent;color:var(--tx);font-size:1.4em;padding:.1em .3em;border:0}
+summary{cursor:pointer;font-weight:600}
+label{display:block;margin:.7em 0 .2em;font-size:.85em;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🌤 Priemerné počasie z viacerých zdrojov</h1>
+  <div class="row">
+    <input id="q" placeholder="Mesto (napr. Bratislava)" autocomplete="off">
+    <button id="find">Hľadať</button>
+  </div>
+  <div class="row" style="margin-top:.5em">
+    <button id="loc" style="flex:1">📍 Moja poloha</button>
+    <button id="refresh" class="ghost" title="Obnoviť">⟳</button>
+  </div>
+  <div class="chips" id="favs"></div>
+</div>
+
+<div id="out"><div class="card mut">Načítavam polohu…</div></div>
+
+<details class="card" id="settings">
+  <summary>⚙️ Nastavenia</summary>
+  <label for="fs">Veľkosť písma</label>
+  <select id="fs"><option value="15">Malé</option><option value="17">Stredné</option><option value="20">Veľké</option><option value="23">Veľmi veľké</option></select>
+  <label for="theme">Vzhľad</label>
+  <select id="theme"><option value="auto">Podľa telefónu</option><option value="light">Svetlý</option><option value="dark">Tmavý</option></select>
+  <label for="kowm">OpenWeatherMap kľúč (voliteľný, openweathermap.org → API keys)</label>
+  <input id="kowm" placeholder="vlož kľúč" autocomplete="off">
+  <label for="kwapi">WeatherAPI kľúč (voliteľný, weatherapi.com)</label>
+  <input id="kwapi" placeholder="vlož kľúč" autocomplete="off">
+  <div class="mut" style="margin-top:.5em">Kľúče sa ukladajú iba v tomto prehliadači. S kľúčmi pribudnú ďalšie zdroje do priemeru.</div>
+  <button id="savekeys" style="margin-top:.7em">Uložiť a obnoviť</button>
+</details>
+
+<script>
+const $=id=>document.getElementById(id);
+const HOUR=3600000;
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f=(x,n=1)=>x==null?'–':x.toFixed(n).replace('.',',');
+const circMean=deg=>{const r=deg.map(d=>d*Math.PI/180);return (Math.atan2(mean(r.map(Math.sin)),mean(r.map(Math.cos)))*180/Math.PI+360)%360};
+const dirName=d=>['S','SV','V','JV','J','JZ','Z','SZ'][Math.round(d/45)%8];
+const DAYS=['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'];
+
+const MODELS=['ecmwf_ifs025','gfs_seamless','icon_seamless','meteofrance_seamless'];
+const NAMES={ecmwf_ifs025:'ECMWF',gfs_seamless:'GFS (USA)',icon_seamless:'ICON (DWD)',meteofrance_seamless:'Météo-France',metno:'MET Norway',owm:'OpenWeatherMap',wapi:'WeatherAPI'};
+const BASE=['temperature_2m','precipitation','wind_speed_10m','wind_direction_10m','cloud_cover'];
+const EXTRA=['snowfall','precipitation_probability'];
+const ALL=BASE.concat(EXTRA);
+
+let SUN=[],cur=null,lastLoad=0;
+
+/* ---------- zdroje dát ---------- */
+const newSrc=tol=>{const o={times:[],tol};ALL.forEach(v=>o[v]=[]);return o};
+
+async function omData(lat,lon){
+  let j=null;
+  for(const vars of [ALL,BASE]){
+    try{
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=${vars.join(',')}&models=${MODELS.join(',')}&timezone=GMT&forecast_days=7`);
+      if(r.ok){j=await r.json();break}
+    }catch(e){}
+  }
+  if(!j)throw new Error('om');
+  const times=j.hourly.time.map(t=>Date.parse(t+'Z'));
+  const src={};
+  for(const m of MODELS){
+    const o={times,tol:HOUR/2};
+    let ok=false;
+    for(const v of ALL){
+      const a=j.hourly[`${v}_${m}`];
+      o[v]=a||[];
+      if(v==='temperature_2m'&&a&&a.some(x=>x!=null))ok=true;
+    }
+    if(ok)src[m]=o;
+  }
+  return src;
+}
+async function sunData(lat,lon){
+  const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunrise,sunset&timezone=GMT&forecast_days=9&past_days=1`)).json();
+  return j.daily.time.map((_,i)=>[Date.parse(j.daily.sunrise[i]+'Z'),Date.parse(j.daily.sunset[i]+'Z')]);
+}
+async function metno(lat,lon){
+  const j=await (await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`)).json();
+  const o=newSrc(3*HOUR);
+  for(const t of j.properties.timeseries){
+    const d=t.data.instant.details;
+    o.times.push(Date.parse(t.time));
+    o.temperature_2m.push(d.air_temperature);
+    o.wind_speed_10m.push(d.wind_speed==null?null:d.wind_speed*3.6);
+    o.wind_direction_10m.push(d.wind_from_direction);
+    o.cloud_cover.push(d.cloud_area_fraction);
+    const n1=t.data.next_1_hours?.details?.precipitation_amount;
+    const n6=t.data.next_6_hours?.details?.precipitation_amount;
+    o.precipitation.push(n1!=null?n1:(n6!=null?n6/6:null));
+    o.snowfall.push(null);
+    o.precipitation_probability.push(null);
+  }
+  return o;
+}
+async function owm(lat,lon,key){
+  const j=await (await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${encodeURIComponent(key)}`)).json();
+  if(!j.list)throw new Error('owm');
+  const o=newSrc(1.5*HOUR);
+  for(const x of j.list){
+    o.times.push(x.dt*1000);
+    o.temperature_2m.push(x.main.temp);
+    o.precipitation.push(((x.rain?.['3h']||0)+(x.snow?.['3h']||0))/3);
+    o.snowfall.push((x.snow?.['3h']||0)/3);
+    o.wind_speed_10m.push(x.wind.speed*3.6);
+    o.wind_direction_10m.push(x.wind.deg);
+    o.cloud_cover.push(x.clouds.all);
+    o.precipitation_probability.push((x.pop||0)*100);
+  }
+  return o;
+}
+async function wapi(lat,lon,key){
+  const j=await (await fetch(`https://api.weatherapi.com/v1/forecast.json?key=${encodeURIComponent(key)}&q=${lat},${lon}&days=3&aqi=no&alerts=no`)).json();
+  if(!j.forecast)throw new Error('wapi');
+  const o=newSrc(HOUR/2);
+  for(const d of j.forecast.forecastday)for(const h of d.hour){
+    o.times.push(h.time_epoch*1000);
+    o.temperature_2m.push(h.temp_c);
+    o.precipitation.push(h.precip_mm);
+    o.snowfall.push(null);
+    o.wind_speed_10m.push(h.wind_kph);
+    o.wind_direction_10m.push(h.wind_degree);
+    o.cloud_cover.push(h.cloud);
+    o.precipitation_probability.push(Math.max(h.chance_of_rain||0,h.chance_of_snow||0));
+  }
+  return o;
+}
+
+/* ---------- priemerovanie ---------- */
+function idx(src,ms){
+  let bi=-1,bd=Infinity;
+  for(let i=0;i<src.times.length;i++){const d=Math.abs(src.times[i]-ms);if(d<bd){bd=d;bi=i}}
+  return bd<=src.tol?bi:-1;
+}
+function agg(srcs,ms){
+  const ids=Object.values(srcs).map(s=>[s,idx(s,ms)]).filter(x=>x[1]>=0);
+  const g=v=>ids.map(([s,i])=>s[v][i]).filter(x=>x!=null);
+  const T=g('temperature_2m');
+  if(!T.length)return null;
+  const W=g('wind_direction_10m');
+  return {ms,t:mean(T),tmin:Math.min(...T),tmax:Math.max(...T),n:T.length,
+    p:mean(g('precipitation')),s:mean(g('snowfall')),pop:mean(g('precipitation_probability')),
+    w:mean(g('wind_speed_10m')),d:W.length?circMean(W):null,c:mean(g('cloud_cover'))};
+}
+function isDay(ms){
+  if(SUN.length)return SUN.some(([a,b])=>ms>=a&&ms<b);
+  const h=new Date(ms).getHours();return h>=7&&h<17;
+}
+function cond(t,p,s,c,day){
+  p=p||0;s=s||0;c=c==null?50:c;
+  if(p>=0.1){
+    if(s>0.05||t<=0.5)return p>=1?['❄️','Silné sneženie']:['🌨️','Sneženie'];
+    if(t<=2)return ['🌨️','Dážď so snehom'];
+    if(p<0.5)return ['🌦️','Mrholenie'];
+    return p>=2.5?['🌧️','Silný dážď']:['🌧️','Dážď'];
+  }
+  if(c<15)return day?['☀️','Jasno']:['🌙','Jasná obloha'];
+  if(c<40)return day?['🌤️','Prevažne jasno']:['🌙','Prevažne jasno'];
+  if(c<75)return ['⛅','Polooblačno'];
+  return ['☁️','Zamračené'];
+}
+function condDay(hrs){
+  const sumP=hrs.reduce((a,h)=>a+(h.p||0),0),sumS=hrs.reduce((a,h)=>a+(h.s||0),0);
+  const mT=mean(hrs.map(h=>h.t));
+  if(sumP>=0.5){
+    if(sumS>0.2||mT<=0.5)return sumP>=5?['❄️','Silné sneženie']:['🌨️','Sneženie'];
+    if(mT<=2)return ['🌨️','Dážď so snehom'];
+    if(sumP<2)return ['🌦️','Slabý dážď'];
+    return sumP>=10?['🌧️','Silný dážď']:['🌧️','Dážď'];
+  }
+  const dh=hrs.filter(h=>isDay(h.ms));
+  const c=mean((dh.length?dh:hrs).map(h=>h.c).filter(x=>x!=null));
+  return cond(mT,0,0,c,true);
+}
+
+/* ---------- vykreslenie ---------- */
+function render(srcs,series,failed){
+  const now=series[0];
+  const [ic,txt]=cond(now.t,now.p,now.s,now.c,isDay(now.ms));
+  const fav=(store.get('favs',[])).some(x=>cur&&Math.abs(x.lat-cur.lat)<0.01&&Math.abs(x.lon-cur.lon)<0.01);
+
+  let rows='';
+  for(const k of Object.keys(srcs)){
+    const i=idx(srcs[k],now.ms);
+    const g=v=>i<0?null:srcs[k][v][i];
+    rows+=`<tr><td>${NAMES[k]}</td><td>${f(g('temperature_2m'))}°</td><td>${f(g('precipitation'))}</td><td>${f(g('wind_speed_10m'),0)}</td></tr>`;
+  }
+
+  let strip='';
+  series.slice(0,25).forEach((h,i)=>{
+    const [e]=cond(h.t,h.p,h.s,h.c,isDay(h.ms));
+    const pr=h.pop!=null&&h.pop>=10?`${f(h.pop,0)} %`:(h.p>=0.1?`${f(h.p)} mm`:'');
+    strip+=`<div>${i?new Date(h.ms).getHours()+':00':'Teraz'}<span class="e">${e}</span><b>${f(h.t,0)}°</b><span class="mut">${pr}</span></div>`;
+  });
+
+  const byDay=new Map();
+  for(const h of series){
+    const d=new Date(h.ms),k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+    if(!byDay.has(k))byDay.set(k,[]);
+    byDay.get(k).push(h);
+  }
+  let days='',n=0;
+  const today=new Date();
+  for(const hrs of byDay.values()){
+    const d=new Date(hrs[0].ms);
+    if(n>0&&hrs.length<8)continue;
+    if(n>=7)break;
+    const [e,tx]=condDay(hrs);
+    const T=hrs.map(h=>h.t),sumP=hrs.reduce((a,h)=>a+(h.p||0),0),sumS=hrs.reduce((a,h)=>a+(h.s||0),0);
+    const pops=hrs.map(h=>h.pop).filter(x=>x!=null);
+    const popTxt=pops.length?`${f(Math.max(...pops),0)} %`:'';
+    const label=d.toDateString()===today.toDateString()?'Dnes':(new Date(today.getTime()+86400000).toDateString()===d.toDateString()?'Zajtra':DAYS[d.getDay()]);
+    const precip=sumP>=0.1?`${f(sumP)} mm${sumS>=0.1?` · ❄ ${f(sumS)} cm`:''}`:'';
+    days+=`<div class="day"><b>${label}</b><span class="e">${e}</span><span class="mut">${tx}${precip||popTxt?' · ':''}${precip}${precip&&popTxt?' · ':''}${popTxt}</span><span class="r"><b>${f(Math.max(...T),0)}°</b> <span class="mut">${f(Math.min(...T),0)}°</span></span></div>`;
+    n++;
+  }
+
+  const wind=now.w==null?'–':`${f(now.w,0)} km/h ${now.d==null?'':dirName(now.d)}`;
+  $('out').innerHTML=`
+  <div class="card">
+    <div class="head"><div class="mut">${esc(cur.name)}</div><button class="star" id="star" title="Obľúbené">${fav?'★':'☆'}</button></div>
+    <div class="now"><div class="ic">${ic}</div><div><div class="big">${f(now.t)}°</div><div>${txt}</div></div></div>
+    <div class="mut">Priemer z ${now.n} zdrojov · rozptyl ${f(now.tmin)}° až ${f(now.tmax)}°</div>
+    <div class="grid">
+      <div><b>${wind}</b><span class="mut">vietor</span></div>
+      <div><b>${f(now.c,0)} %</b><span class="mut">oblačnosť</span></div>
+      <div><b>${f(now.p)} mm</b><span class="mut">zrážky/h</span></div>
+      <div><b>${now.pop==null?'–':f(now.pop,0)+' %'}</b><span class="mut">šanca zrážok</span></div>
+      <div><b>${now.s==null?'–':f(now.s)+' cm'}</b><span class="mut">sneh/h</span></div>
+      <div><b>${isDay(now.ms)?'deň':'noc'}</b><span class="mut">teraz</span></div>
+    </div>
+  </div>
+  <div class="card"><h1>Najbližších 24 hodín</h1><div class="strip">${strip}</div></div>
+  <div class="card"><h1>Predpoveď na dni</h1>${days}</div>
+  <div class="card"><h1>Jednotlivé zdroje (teraz)</h1>
+    <table><tr><th>Zdroj</th><th>Teplota</th><th>mm/h</th><th>km/h</th></tr>${rows}</table>
+    ${failed.length?`<div class="mut" style="margin-top:.5em">Nepodarilo sa načítať: ${failed.join(', ')} (skontroluj kľúč).</div>`:''}
+  </div>
+  <div class="mut" style="text-align:center;margin-bottom:1em">Dáta: Open-Meteo, MET Norway${srcs.owm?', OpenWeatherMap':''}${srcs.wapi?', WeatherAPI':''}. Vzdialenejšie dni majú menej zdrojov.</div>`;
+  $('star').onclick=toggleFav;
+}
+
+/* ---------- načítanie ---------- */
+async function load(lat,lon,label,remember){
+  cur={name:label,lat,lon};
+  if(remember)store.set('last',cur);
+  $('out').innerHTML='<div class="card mut">Sťahujem dáta…</div>';
+  const kO=store.get('owm',''),kW=store.get('wapi','');
+  const jobs={om:omData(lat,lon),metno:metno(lat,lon),sun:sunData(lat,lon)};
+  if(kO)jobs.owm=owm(lat,lon,kO);
+  if(kW)jobs.wapi=wapi(lat,lon,kW);
+  const names=Object.keys(jobs);
+  const res=await Promise.allSettled(names.map(k=>jobs[k]));
+  const srcs={},failed=[];
+  res.forEach((r,i)=>{
+    const k=names[i];
+    if(r.status!=='fulfilled'){if(k==='owm'||k==='wapi')failed.push(NAMES[k]);return}
+    if(k==='om')Object.assign(srcs,r.value);
+    else if(k==='sun')SUN=r.value;
+    else srcs[k]=r.value;
+  });
+  const start=Math.floor(Date.now()/HOUR)*HOUR,series=[];
+  for(let i=0;i<=168;i++){const a=agg(srcs,start+i*HOUR);if(a)series.push(a)}
+  if(!series.length||series[0].ms!==start){$('out').innerHTML='<div class="card">Nepodarilo sa načítať dáta. Skontroluj pripojenie.</div>';return}
+  lastLoad=Date.now();
+  render(srcs,series,failed);
+}
+
+async function cityName(lat,lon){
+  try{
+    const j=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=sk`)).json();
+    return j.city||j.locality||null;
+  }catch(e){return null}
+}
+function useLocation(){
+  $('out').innerHTML='<div class="card mut">Zisťujem polohu…</div>';
+  if(!navigator.geolocation){fallback();return}
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const {latitude:la,longitude:lo}=p.coords;
+    const c=await cityName(la,lo);
+    load(la,lo,c?`📍 ${c}`:`📍 Moja poloha (${la.toFixed(2)}, ${lo.toFixed(2)})`,false);
+  },fallback,{timeout:10000,maximumAge:600000});
+}
+function fallback(){
+  const l=store.get('last',null);
+  if(l){load(l.lat,l.lon,l.name,false);return}
+  $('out').innerHTML='<div class="card">Polohu sa nepodarilo získať. Povoľ ju v prehliadači alebo zadaj mesto.</div>';
+}
+async function findCity(){
+  const q=$('q').value.trim();if(!q)return;
+  try{
+    const j=await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=sk`)).json();
+    const r=j.results?.[0];
+    if(!r){$('out').innerHTML='<div class="card">Mesto sa nenašlo.</div>';return}
+    load(r.latitude,r.longitude,`${r.name}${r.country?', '+r.country:''}`,true);
+  }catch(e){$('out').innerHTML='<div class="card">Hľadanie zlyhalo.</div>'}
+}
+
+/* ---------- obľúbené ---------- */
+function drawFavs(){
+  const fv=store.get('favs',[]);
+  $('favs').innerHTML=fv.map((x,i)=>`<span class="chip" data-i="${i}">${esc(x.name)} <span class="x" data-x="${i}">✕</span></span>`).join('');
+}
+function toggleFav(){
+  if(!cur)return;
+  let fv=store.get('favs',[]);
+  const i=fv.findIndex(x=>Math.abs(x.lat-cur.lat)<0.01&&Math.abs(x.lon-cur.lon)<0.01);
+  if(i>=0)fv.
