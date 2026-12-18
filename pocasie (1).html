@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Priemerné počasie</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#14202b;--mut:#6b7a88;--ac:#2f6fed;--bd:#e2e8ee}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1418;--card:#182028;--tx:#e8eef3;--mut:#8b9aa8;--ac:#6a9bff;--bd:#27323c}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:16px;max-width:560px;margin-inline:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+h1{font-size:18px;margin:0 0 12px}
+.row{display:flex;gap:8px}
+input,button{font:inherit;border-radius:10px;border:1px solid var(--bd);padding:10px;background:var(--card);color:var(--tx)}
+input{flex:1;min-width:0}
+button{background:var(--ac);color:#fff;border:0;cursor:pointer}
+.big{font-size:56px;font-weight:700;line-height:1}
+.mut{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.grid div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+.grid b{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;text-align:right;border-bottom:1px solid var(--bd)}
+td:first-child,th:first-child{text-align:left}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.strip div{flex:0 0 auto;text-align:center;font-size:13px;min-width:48px}
+.strip b{display:block;font-size:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🌤 Priemerné počasie z viacerých zdrojov</h1>
+  <div class="row">
+    <input id="q" placeholder="Mesto (napr. Bratislava)">
+    <button id="find">Hľadať</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button id="loc" style="flex:1">📍 Použiť moju polohu</button></div>
+</div>
+<div id="out"><div class="card mut">Načítavam polohu…</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const MODELS=['ecmwf_ifs025','gfs_seamless','icon_seamless','meteofrance_seamless'];
+const NAMES={ecmwf_ifs025:'ECMWF',gfs_seamless:'GFS (USA)',icon_seamless:'ICON (DWD)',meteofrance_seamless:'Météo-France',metno:'MET Norway'};
+const VARS=['temperature_2m','precipitation','wind_speed_10m','wind_direction_10m','cloud_cover'];
+
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function circMean(deg){
+  const r=deg.map(d=>d*Math.PI/180);
+  const s=mean(r.map(Math.sin)),c=mean(r.map(Math.cos));
+  return (Math.atan2(s,c)*180/Math.PI+360)%360;
+}
+const dir=d=>['S','SV','V','JV','J','JZ','Z','SZ'][Math.round(d/45)%8];
+const f=(x,n=1)=>x==null?'–':x.toFixed(n);
+
+async function omData(lat,lon){
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=${VARS.join(',')}&models=${MODELS.join(',')}&timezone=GMT&forecast_days=3`;
+  const j=await (await fetch(url)).json();
+  const times=j.hourly.time.map(t=>t+'Z');
+  const src={};
+  for(const m of MODELS){
+    const o={times};
+    let ok=false;
+    for(const v of VARS){o[v]=j.hourly[`${v}_${m}`]||[];if(o[v].some(x=>x!=null))ok=true}
+    if(ok)src[m]=o;
+  }
+  return src;
+}
+async function metno(lat,lon){
+  const j=await (await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`)).json();
+  const o={times:[],temperature_2m:[],precipitation:[],wind_speed_10m:[],wind_direction_10m:[],cloud_cover:[]};
+  for(const t of j.properties.timeseries){
+    const d=t.data.instant.details;
+    o.times.push(t.time);
+    o.temperature_2m.push(d.air_temperature);
+    o.wind_speed_10m.push(d.wind_speed*3.6);
+    o.wind_direction_10m.push(d.wind_from_direction);
+    o.cloud_cover.push(d.cloud_area_fraction);
+    o.precipitation.push(t.data.next_1_hours?.details?.precipitation_amount??null);
+  }
+  return o;
+}
+function at(src,ms,v){
+  const i=src.times.findIndex(t=>new Date(t).getTime()===ms);
+  return i<0?null:src[v][i];
+}
+function avgAt(srcs,ms,v){
+  const vals=Object.values(srcs).map(s=>at(s,ms,v)).filter(x=>x!=null);
+  if(!vals.length)return {avg:null,min:null,max:null,n:0};
+  return {avg:v==='wind_direction_10m'?circMean(vals):mean(vals),min:Math.min(...vals),max:Math.max(...vals),n:vals.length};
+}
+
+async function load(lat,lon,label){
+  $('out').innerHTML='<div class="card mut">Sťahujem dáta…</div>';
+  const srcs={};
+  const [a,b]=await Promise.allSettled([omData(lat,lon),metno(lat,lon)]);
+  if(a.status==='fulfilled')Object.assign(srcs,a.value);
+  if(b.status==='fulfilled')srcs.metno=b.value;
+  if(!Object.keys(srcs).length){$('out').innerHTML='<div class="card">Nepodarilo sa načítať dáta. Skontroluj pripojenie.</div>';return}
+
+  const now=Math.floor(Date.now()/3600000)*3600000;
+  const T=avgAt(srcs,now,'temperature_2m'),W=avgAt(srcs,now,'wind_speed_10m'),D=avgAt(srcs,now,'wind_direction_10m'),C=avgAt(srcs,now,'cloud_cover'),P=avgAt(srcs,now,'precipitation');
+
+  let rows='';
+  for(const k of Object.keys(srcs)){
+    rows+=`<tr><td>${NAMES[k]}</td><td>${f(at(srcs[k],now,'temperature_2m'))}°</td><td>${f(at(srcs[k],now,'precipitation'))}</td><td>${f(at(srcs[k],now,'wind_speed_10m'),0)}</td></tr>`;
+  }
+  let strip='';
+  for(let h=1;h<=24;h++){
+    const ms=now+h*3600000,t=avgAt(srcs,ms,'temperature_2m'),p=avgAt(srcs,ms,'precipitation');
+    strip+=`<div>${new Date(ms).getHours()}:00<b>${f(t.avg,0)}°</b><span class="mut">${f(p.avg)} mm</span></div>`;
+  }
+  const n=Object.keys(srcs).length;
+  $('out').innerHTML=`
+  <div class="card">
+    <div class="mut">${label}</div>
+    <div class="big">${f(T.avg)}°C</div>
+    <div class="mut">Priemer z ${n} zdrojov · rozptyl ${f(T.min)}° až ${f(T.max)}°</div>
+    <div class="grid">
+      <div><b>${f(W.avg,0)} km/h</b><span class="mut">vietor ${D.avg==null?'':dir(D.avg)}</span></div>
+      <div><b>${f(C.avg,0)} %</b><span class="mut">oblačnosť</span></div>
+      <div><b>${f(P.avg)} mm</b><span class="mut">zrážky/h</span></div>
+    </div>
+  </div>
+  <div class="card"><h1>Najbližších 24 hodín</h1><div class="strip">${strip}</div></div>
+  <div class="card"><h1>Jednotlivé zdroje (teraz)</h1>
+    <table><tr><th>Zdroj</th><th>Teplota</th><th>Zrážky mm</th><th>Vietor km/h</th></tr>${rows}</table>
+  </div>
+  <div class="mut" style="text-align:center">Dáta: Open-Meteo (ECMWF, GFS, ICON, Météo-France), MET Norway</div>`;
+}
+
+function useLocation(){
+  $('out').innerHTML='<div class="card mut">Zisťujem polohu…</div>';
+  if(!navigator.geolocation){$('out').innerHTML='<div class="card">Poloha nie je dostupná. Zadaj mesto.</div>';return}
+  navigator.geolocation.getCurrentPosition(
+    p=>load(p.coords.latitude,p.coords.longitude,`Tvoja poloha (${p.coords.latitude.toFixed(2)}, ${p.coords.longitude.toFixed(2)})`),
+    ()=>{$('out').innerHTML='<div class="card">Polohu sa nepodarilo získať (povoľ ju v prehliadači). Zadaj mesto.</div>'},
+    {timeout:10000,maximumAge:600000});
+}
+async function findCity(){
+  const q=$('q').value.trim();if(!q)return;
+  try{
+    const j=await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=sk`)).json();
+    const r=j.results?.[0];
+    if(!r){$('out').innerHTML='<div class="card">Mesto sa nenašlo.</div>';return}
+    load(r.latitude,r.longitude,`${r.name}, ${r.country||''}`);
+  }catch(e){$('out').innerHTML='<div class="card">Hľadanie zlyhalo.</div>'}
+}
+$('loc').onclick=useLocation;
+$('find').onclick=findCity;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')findCity()});
+useLocation();
+</script>
+</body>
+</html>
